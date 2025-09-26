@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrito - ComponentesPC</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="icon" type="image/webp" href="../assets/icons/icono-favicon.webp" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="encabezado-principal">
+     <!-- MARQUESINA (DESPUES DEL HEADER -->
+        <div class="contenedor-marquee">
+            <div class="marquee">
+                <span class="contenido-marquee">
+                    <img src="../assets/images/ms-prisoner.gif" alt="img1">
+                    <strong> FUERA DE SERIE COMPONENTES - ARMA TU PC - SOMOS LIDERES EN EL MERCADO</strong>
+                    <img src="../assets/images/ms-tank.gif" alt="img2">
+                </span>
+            </div>
+        </div>
+    <div class="contenedor encabezado-contenedor">
+      <div class="logo">
+        <a href="../index.html">
+          <img src="../assets/icons/logoGrandeAzul.png" alt="Logo" width="40" height="40" />
+          
+        </a>
+      </div>
+      <nav class="navegacion-principal">
+        <ul class="lista-navegacion">
+            <li><a href="../index.html" class="enlace-navegacion" aria-current="page">Inicio</a></li>
+            <li><a href="productos.html" class="enlace-navegacion">Productos</a></li>                    
+            <li><a href="contacto.html" class="enlace-navegacion">Contacto</a></li>
+            <li><a href="info.html" class="enlace-navegacion">Informacion</a></li>
+        </ul>
+      </nav>
+      <!-- Controles del Encabezado -->
+            <div class="controles-encabezado">             
+
+                <!-- Selector de Tema -->
+                <button class="selector-tema" id="selector-tema" aria-label="Cambiar entre modo claro y oscuro">
+                    <i class="bi bi-moon-fill icono-tema"></i>
+                </button>
+
+              <!-- Ícono del Carrito -->
+              <div class="contenedor-carrito">
+                <a href="carrito.html">
+                  <i class="bi bi-cart3"></i>
+                  <span id="contador-carrito-global">0</span>
+                </a>
+              </div>
+            </div>
+  </header>
+
+  <!-- Contenido -->
+  <main class="contenido-principal contenido-carrito">
+    <div class="contenedor">
+      <h1 class="titulo-pagina">Tu Carrito de Compras</h1>
+
+      <div class="layout-carrito">
+        <!-- Lista de productos -->
+        <section class="seccion-productos-carrito">
+          <div class="encabezado-seccion-carrito">
+            <h2>Productos en el carrito</h2>
+            <button class="boton-vaciar-carrito" id="boton-vaciar-carrito">
+              <i class="bi bi-trash"></i> Vaciar carrito
+            </button>
+          </div>
+
+          <!-- Aquí se pintan los productos -->
+          <div id="lista-productos-carrito" class="lista-productos-carrito"></div>
+
+          <!-- Mensaje carrito vacío -->
+          <div id="mensaje-carrito-vacio" class="mensaje-carrito-vacio" style="display:none;">
+            <i class="bi bi-cart-x"></i>
+            <h3>Tu carrito está vacío</h3>
+            <p>Agregá productos desde la tienda</p>
+            <a href="productos.html" class="boton boton-primario">
+              <i class="bi bi-arrow-right"></i> Ver productos
+            </a>
+          </div>
+        </section>
+
+        <!-- Resumen -->
+        <aside class="resumen-compra">
+          <div class="tarjeta-resumen">
+            <h2>Resumen de compra</h2>
+
+            <div class="detalles-precios">
+              <div class="linea-precio">
+                <span>Subtotal:</span>
+                <span id="subtotal-carrito">$0.00</span>
+              </div>
+              <div class="linea-precio descuento">
+                <span>Descuento:</span>
+                <span id="descuento-carrito">-$0.00</span>
+              </div>
+              <div class="linea-precio envio">
+                <span>Envío:</span>
+                <span id="envio-carrito">$0.00</span>
+              </div>
+              <div class="linea-precio total">
+                <strong>Total:</strong>
+                <span id="total-carrito">$0.00</span>
+              </div>
+            </div>
+
+            <!-- Cupón -->
+            <div class="seccion-cupon">
+              <label for="input-cupon">¿Tenés un cupón?</label>
+              <div class="grupo-cupon">
+                <input type="text" id="input-cupon" placeholder="Ej: DESCUENTO10" />
+                <button id="boton-aplicar-cupon" class="boton-aplicar-cupon">Aplicar</button>
+              </div>
+              <span id="mensaje-cupon" class="mensaje-cupon"></span>
+            </div>
+
+            <!-- Opciones de envío -->
+            <div class="seccion-envio">
+              <h3>Envío</h3>
+
+              <label class="opcion-envio">
+                <input type="radio" name="opcion-envio" value="estandar" checked>
+                <span class="radio-personalizado"></span>
+                <div class="info-envio">
+                  <div>
+                    <span class="tipo-envio">Estándar</span>
+                    <div class="tiempo-envio">3 a 5 días hábiles</div>
+                  </div>
+                  <span class="precio-envio">$500</span>
+                </div>
+              </label>
+
+              <label class="opcion-envio">
+                <input type="radio" name="opcion-envio" value="express">
+                <span class="radio-personalizado"></span>
+                <div class="info-envio">
+                  <div>
+                    <span class="tipo-envio">Express</span>
+                    <div class="tiempo-envio">24 a 48 hs</div>
+                  </div>
+                  <span class="precio-envio">$800</span>
+                </div>
+              </label>
+
+              <label class="opcion-envio">
+                <input type="radio" name="opcion-envio" value="retiro">
+                <span class="radio-personalizado"></span>
+                <div class="info-envio">
+                  <div>
+                    <span class="tipo-envio">Retiro en local</span>
+                    <div class="tiempo-envio">Disponible en el día</div>
+                  </div>
+                  <span class="precio-envio">$0</span>
+                </div>
+              </label>
+            </div>      
+
+            <!-- Finalizar -->
+            <button id="boton-finalizar-compra" class="boton-finalizar-compra" disabled>
+              <i class="bi bi-lock"></i> Finalizar compra
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Mensaje confirmación -->
+      <div id="confirmacion-compra" style="display:none; text-align:center; margin-top:2rem;">
+        <h2>🎉 ¡Gracias por tu compra!</h2>
+        <p>Tu pedido fue procesado con éxito.</p>
+        <a href="productos.html" class="boton boton-primario">Seguir comprando</a>
+      </div>
+    </div>
+  </main>
+ 
+  <!-- Pie de Página -->
+    <footer class="pie-pagina" role="contentinfo">
+        <div class="contenedor">
+            <div class="grid-pie-pagina">
+                <div class="columna-pie">
+                    <h3>Nosotros</h3>
+                    <ul class="lista-pie">
+                        <li><a href="info.html#quienes-somos">Quiénes Somos</a></li>
+                        <li><a href="info.html#terminos">Términos y Condiciones</a></li>
+                        <li><a href="info.html#privacidad">Política de Privacidad</a></li>
+                    </ul>
+                </div>
+
+                <div class="columna-pie">
+                    <h3>Categorías</h3>
+                    <ul class="lista-pie">
+                        <li><a href="productos.html?categoria=Procesador">Procesadores</a></li>
+                        <li><a href="productos.html?categoria=Grafica">Tarjetas Gráficas</a></li>
+                        <li><a href="productos.html?categoria=Memorias">Memorias RAM</a></li>
+                    </ul>
+                </div>
+
+                <div class="columna-pie">
+                    <h3>Soporte</h3>
+                    <ul class="lista-pie">
+                        <li><a href="contacto.html">Contacto</a></li>
+                        <li><a href="info.html#faq">FAQ</a></li>
+                        <li><a href="contacto.html">Soporte Técnico</a></li>
+                    </ul>
+                </div>
+
+                <div class="columna-pie">
+                    <h3>Medios de Pago</h3>
+                    <img src="../assets/images/medios-pago.webp" alt="Medios de pago aceptados" loading="lazy" class="imagen-medios-pago">
+                    <p class="texto-medios-pago">Aceptamos todas las tarjetas y transferencias</p>
+                </div>
+            </div>
+
+            <div class="separador-pie"></div>
+
+            <div class="pie-inferior">
+                <p class="copyright">&copy; 2024 ComponentesPC - Todos los derechos reservados</p>
+                <div class="redes-sociales">
+                    <a href="#" aria-label="Síguenos en Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" aria-label="Síguenos en Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" aria-label="Síguenos en Twitter"><i class="bi bi-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+  <!-- Scripts -->
+  <script src="../js/api.js" type="module" defer></script>
+<script src="../js/carrito.js" defer></script>
+<script src="../js/productos.js" type="module" defer></script>
+<script src="../js/toggle.js" defer></script>
+<script src="../js/scripts.js" defer></script>
+</body>
+</html>

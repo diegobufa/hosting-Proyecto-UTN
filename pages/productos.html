@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos - ComponentesPC</title>
+  <meta name="description" content="Catálogo completo de componentes de PC.">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="icon" type="image/webp" href="../assets/icons/icono-favicon.webp">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Encabezado Principal -->
+    <header class="encabezado-principal" role="banner">
+       <!-- MARQUESINA (DESPUES DEL HEADER -->
+        <div class="contenedor-marquee">
+            <div class="marquee">
+                <span class="contenido-marquee">
+                    <img src="../assets/images/ms-prisoner.gif" alt="img1">
+                    <strong> FUERA DE SERIE COMPONENTES - ARMA TU PC - SOMOS LIDERES EN EL MERCADO</strong>
+                    <img src="../assets/images/ms-tank.gif" alt="img2">
+                </span>
+            </div>
+        </div>
+        <div class="contenedor encabezado-contenedor">
+            <!-- Logo -->
+           <div class="logo">
+                <a href="index.html" aria-label="Página principal - ComponentesPC">
+                    <img src="../assets/icons/logoGrandeAzul.png" alt="Logo ComponentesPC" width="100" height="50">
+                    
+                </a>
+            </div>
+
+            <!-- Menú Hamburguesa -->
+            <button class="menu-hamburguesa" id="boton-menu-movil" aria-label="Abrir menú principal"
+                aria-expanded="false">
+                <span class="linea-hamburguesa"></span>
+                <span class="linea-hamburguesa"></span>
+                <span class="linea-hamburguesa"></span>
+            </button>
+
+            <!-- Navegación Principal -->
+            <nav class="navegacion-principal" id="navegacion-principal" aria-label="Navegación principal">
+               <ul class="lista-navegacion">
+                    <li><a href="../index.html" class="enlace-navegacion " aria-current="page">Inicio</a></li>
+                    <li><a href="productos.html" class="enlace-navegacion activo">Productos</a></li>                    
+                    <li><a href="contacto.html" class="enlace-navegacion">Contacto</a></li>
+                    <li><a href="info.html" class="enlace-navegacion">Informacion</a></li>
+                </ul>
+            </nav>
+
+            <!-- Controles del Encabezado -->
+            <div class="controles-encabezado">
+                
+
+                <!-- Selector de Tema -->
+                <button class="selector-tema" id="selector-tema" aria-label="Cambiar entre modo claro y oscuro">
+                    <i class="bi bi-moon-fill icono-tema"></i>
+                </button>
+
+                <!-- Ícono del Carrito -->
+                <div class="contenedor-carrito">
+                    <a href="carrito.html" class="enlace-carrito" aria-label="Ver carrito de compras">
+                        <i class="bi bi-cart3"></i>
+                        <span class="contador-carrito" id="contador-carrito-global">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+  <!-- Contenido principal -->
+  <main class="contenido-principal contenido-productos">
+    <div class="contenedor">
+      <div class="encabezado-pagina">
+        <h1>Catálogo de Productos</h1>
+        <p>Encuentra el componente perfecto para tu setup</p>
+      </div>
+
+      <div class="layout-productos">
+        <!-- Panel de filtros -->
+        <aside class="panel-filtros">
+          <h2>Filtros</h2>
+          <div>
+            <h3>Categoría</h3>
+            <select id="filtro-categoria">
+              <option value="">Todas</option>
+              <option value="Auricular">Auricular</option>
+              <option value="Almacenamiento-solido">Almacenamiento-solido</option>
+              <option value="Almacenamiento-rigido">Almacenamiento-rigido</option>
+              <option value="Cooler-fan">Cooler-fan</option>
+              <option value="Fuente">Fuente</option>
+              <option value="Grafica">Grafica</option>
+              <option value="Memorias">Memorias</option>
+              <option value="Monitor">Monitor</option>
+              <option value="Mouse">Mouse</option>
+              <option value="Mouse-pad">Mouse-pad</option>
+              <option value="Procesador">Procesador</option>
+              <option value="Placa-madre">Placa-madre</option>
+              <option value="Teclado">Teclado</option>
+              <option value="Gabinete">Gabinete</option>
+            </select>
+          </div>
+        </aside>
+
+       <!-- Productos -->
+<section class="seccion-productos">
+  <div class="controles-visualizacion">
+    <div class="info-resultados">
+      <h2>Productos</h2>
+      <span id="contador-resultados">Mostrando 0 productos</span>
+    </div>
+    <div class="controles-ordenamiento">
+      <label for="orden-productos">Ordenar por:</label>
+      <select id="orden-productos">
+        <option value="nombre">Nombre A-Z</option>
+        <option value="precio-asc">Precio: Menor a Mayor</option>
+        <option value="precio-desc">Precio: Mayor a Menor</option>
+        <option value="popularidad">Popularidad</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Grid dinámico -->
+  <div id="grid-productos" class="grid-productos"></div>
+
+  <!-- Paginación -->
+  <nav class="paginacion" aria-label="Paginación de productos">
+    <button class="boton-paginacion" id="boton-pagina-anterior" disabled>
+      <i class="bi bi-chevron-left"></i> Anterior
+    </button>
+
+    <div class="numeros-pagina" id="numeros-pagina">
+      <!-- Se generan dinámicamente -->
+    </div>
+
+    <button class="boton-paginacion" id="boton-pagina-siguiente">
+      Siguiente <i class="bi bi-chevron-right"></i>
+    </button>
+  </nav>
+</section>
+
+      </div>
+    </div>
+  </main>
+     <!-- Pie de Página -->
+    <footer class="pie-pagina" role="contentinfo">
+        <div class="contenedor">
+            <div class="grid-pie-pagina">
+                <div class="columna-pie">
+                    <h3>Nosotros</h3>
+                    <ul class="lista-pie">
+                        <li><a href="info.html#quienes-somos">Quiénes Somos</a></li>
+                        <li><a href="info.html#terminos">Términos y Condiciones</a></li>
+                        <li><a href="info.html#privacidad">Política de Privacidad</a></li>
+                    </ul>
+                </div>
+
+                <div class="columna-pie">
+                    <h3>Categorías</h3>
+                    <ul class="lista-pie">
+                        <li><a href="productos.html?categoria=Procesador">Procesadores</a></li>
+                        <li><a href="productos.html?categoria=Grafica">Tarjetas Gráficas</a></li>
+                        <li><a href="productos.html?categoria=Memorias">Memorias RAM</a></li>
+                    </ul>
+                </div>
+
+                <div class="columna-pie">
+                    <h3>Soporte</h3>
+                    <ul class="lista-pie">
+                        <li><a href="contacto.html">Contacto</a></li>
+                        <li><a href="info.html#faq">FAQ</a></li>
+                        <li><a href="contacto.html">Soporte Técnico</a></li>
+                    </ul>
+                </div>
+
+                <div class="columna-pie">
+                    <h3>Medios de Pago</h3>
+                    <img src="../assets/images/medios-pago.webp" alt="Medios de pago aceptados" loading="lazy" class="imagen-medios-pago">
+                    <p class="texto-medios-pago">Aceptamos todas las tarjetas y transferencias</p>
+                </div>
+            </div>
+
+            <div class="separador-pie"></div>
+
+            <div class="pie-inferior">
+                <p class="copyright">&copy; 2024 ComponentesPC - Todos los derechos reservados</p>
+                <div class="redes-sociales">
+                    <a href="#" aria-label="Síguenos en Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" aria-label="Síguenos en Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" aria-label="Síguenos en Twitter"><i class="bi bi-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+  <!-- Scripts -->
+  <script src="../js/api.js" type="module" defer></script>
+<script src="../js/carrito.js" defer></script>
+<script src="../js/productos.js" type="module" defer></script>
+<script src="../js/toggle.js" defer></script>
+<script src="../js/scripts.js"></script>
+</body>
+</html>

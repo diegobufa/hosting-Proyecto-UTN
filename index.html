@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<!-- 
+    TRABAJO PRÁCTICO - PROGRAMACIÓN II
+    Página Principal - Tienda de Componentes de PC
+    Estructura semántica HTML5 con accesibilidad ARIA
+-->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuera de Serie Componentes - Tienda de Componentes</title>
+    <meta name="description"
+        content="Tienda especializada en componentes de computadoras. Procesadores, tarjetas gráficas, memorias y más.">
+
+    <!-- Hojas de estilo -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/webp" href="./assets/icons/icono-favicon.webp">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Encabezado Principal -->
+    <header class="encabezado-principal" role="banner">
+        <!-- MARQUESINA (DESPUES DEL HEADER -->
+        <div class="contenedor-marquee">
+            <div class="marquee">
+                <span class="contenido-marquee">
+                    <img src="assets/images/ms-prisoner.gif" alt="img1">
+                    <strong> FUERA DE SERIE COMPONENTES - ARMA TU PC - SOMOS LIDERES EN EL MERCADO</strong>
+                    <img src="assets/images/ms-tank.gif" alt="img2">
+                </span>
+            </div>
+        </div>
+        <div class="contenedor encabezado-contenedor">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="index.html" aria-label="Página principal - ComponentesPC">
+                    <img src="./assets/icons/logoGrandeAzul.png" alt="Logo ComponentesPC" width="100" height="50">
+                    
+                </a>
+            </div>
+
+            <!-- Menú Hamburguesa -->
+            <button class="menu-hamburguesa" id="boton-menu-movil" aria-label="Abrir menú principal"
+                aria-expanded="false">
+                <span class="linea-hamburguesa"></span>
+                <span class="linea-hamburguesa"></span>
+                <span class="linea-hamburguesa"></span>
+            </button>
+
+            <!-- Navegación Principal -->
+            <nav class="navegacion-principal" id="navegacion-principal" aria-label="Navegación principal">
+                <ul class="lista-navegacion">
+                    <li><a href="index.html" class="enlace-navegacion activo" aria-current="page">Inicio</a></li>
+                    <li><a href="pages/productos.html" class="enlace-navegacion">Productos</a></li>                    
+                    <li><a href="pages/contacto.html" class="enlace-navegacion">Contacto</a></li>
+                    <li><a href="pages/info.html" class="enlace-navegacion">Informacion</a></li>
+                </ul>
+            </nav>
+
+            <!-- Controles del Encabezado -->
+            <div class="controles-encabezado">               
+
+                <!-- Selector de Tema -->
+                <button class="selector-tema" id="selector-tema" aria-label="Cambiar entre modo claro y oscuro">
+                    <i class="bi bi-moon-fill icono-tema"></i>
+                </button>
+
+                <!-- Ícono del Carrito -->
+                <div class="contenedor-carrito">
+                    <a href="pages/carrito.html" class="enlace-carrito" aria-label="Ver carrito de compras">
+                        <i class="bi bi-cart3"></i>
+                        <span class="contador-carrito" id="contador-carrito-global">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="contenido-principal" role="main">
+        <!-- Sección Hero -->
+        <section class="seccion-hero" aria-labelledby="titulo-hero">
+            <div class="fondo-hero">
+                <div class="overlay-hero"></div>
+            </div>
+            <div class="contenedor contenido-hero">
+                <h1 id="titulo-hero" class="titulo-hero">Construye tu PC <span class="texto-degradado">Perfecta</span>
+                </h1>
+                <p class="descripcion-hero">Encuentra los mejores componentes y arma la computadora de tus sueños con
+                    nuestro asistente especializado.</p>
+                <div class="acciones-hero">
+                    <a href="pages/productos.html" class="boton boton-primario boton-grande">
+                        <i class="bi bi-arrow-right"></i> Explorar Productos
+                    </a>                    
+                </div>
+            </div>
+            <div class="indicador-desplazamiento">
+                <i class="bi bi-chevron-double-down"></i>
+            </div>
+        </section>
+
+        <!-- Sección Categorías -->
+        <section class="seccion-categorias" aria-labelledby="titulo-categorias">
+            <div class="contenedor">
+                <div class="encabezado-seccion">
+                    <h2 id="titulo-categorias" class="titulo-seccion">Categorías Principales</h2>
+                    <p class="subtitulo-seccion">Explora nuestras categorías más populares</p>
+                </div>
+
+                <div class="grid-categorias">
+                    <!-- Tarjetas de categorías -->
+                    <a href="pages/productos.html?categoria=Procesador" class="tarjeta-categoria">
+                        <div class="imagen-categoria">
+                            <img src="assets/images/Procesadores/3-procesador_kydc8b.jpg" alt="Procesador"
+                                loading="lazy">
+                        </div>
+                        <div class="contenido-categoria">
+                            <h3>Procesadores</h3>
+                            <p>CPUs de alto rendimiento</p>
+                        </div>
+                    </a>
+
+                    <a href="pages/productos.html?categoria=Grafica" class="tarjeta-categoria">
+                        <div class="imagen-categoria">
+                            <img src="assets/images/Grafica/2.jpg" alt="Tarjetas Gráficas"
+                                loading="lazy">
+                        </div>
+                        <div class="contenido-categoria">
+                            <h3>Tarjetas Gráficas</h3>
+                            <p>GPUs para gaming y diseño</p>
+                        </div>
+                    </a>
+
+                    <a href="pages/productos.html?categoria=Memorias" class="tarjeta-categoria">
+                        <div class="imagen-categoria">
+                            <img src="assets/images/Memorias/2.jpg" alt="Memorias RAM" loading="lazy">
+                        </div>
+                        <div class="contenido-categoria">
+                            <h3>Memorias RAM</h3>
+                            <p>DDR4 y DDR5 de alta velocidad</p>
+                        </div>
+                    </a>
+
+                    <a href="pages/productos.html?categoria=Almacenamiento-rigido" class="tarjeta-categoria">
+                        <div class="imagen-categoria">
+                            <img src="assets/images/Almacenamiento/Rigido/1.jpg" alt="Discos y SSDs" loading="lazy">
+                        </div>
+                        <div class="contenido-categoria">
+                            <h3>Almacenamiento</h3>
+                            <p>SSDs y discos duros</p>
+                        </div>
+                    </a>
+
+                    <a href="pages/productos.html?categoria=Placa-madre" class="tarjeta-categoria">
+                        <div class="imagen-categoria">
+                            <img src="assets/images/Motherboard/1.jpg" alt="Placas Madre" loading="lazy">
+                        </div>
+                        <div class="contenido-categoria">
+                            <h3>Motherboards</h3>
+                            <p>Placas base para tu build</p>
+                        </div>
+                    </a>
+
+                    <a href="pages/productos.html?categoria=Fuente"  class="tarjeta-categoria">
+                        <div class="imagen-categoria">
+                            <img src="assets/images/Fuente/2.jpg" alt="Fuentes de Poder"
+                                loading="lazy">
+                        </div>
+                        <div class="contenido-categoria">
+                            <h3>Fuentes</h3>
+                            <p>Alimentación confiable</p>
+                        </div>
+                    </a>
+
+                    <a href="pages/productos.html?categoria=Mouse" class="tarjeta-categoria">
+                        <div class="imagen-categoria">
+                            <img src="assets/images/Mouse/5.jpg" alt="Mouse"
+                                loading="lazy">
+                        </div>
+                        <div class="contenido-categoria">
+                            <h3>Mouse</h3>
+                            <p> Mouse Modernos</p>
+                            
+                        </div>
+                    </a>
+
+                    <a href="pages/productos.html?categoria=Gabinete" class="tarjeta-categoria">
+                        <div class="imagen-categoria">
+                            <img src="assets/images/Gabinete/3.jpg" alt="Gabinete"
+                                loading="lazy">
+                        </div>
+                        <div class="contenido-categoria">
+                            <h3>Gabinetes</h3>
+                            <p>Mejores Diseños</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <!-- Sección Ofertas -->
+        <section class="seccion-ofertas" aria-labelledby="titulo-ofertas">
+            <div class="contenedor contenido-ofertas">
+                <h2 id="titulo-ofertas" class="titulo-seccion">🔥 Ofertas de la Semana</h2>
+                <p class="subtitulo-seccion">
+                Aprovechá descuentos exclusivos en procesadores, gráficas y más.
+                </p>
+                <a href="pages/productos.html?categoria=oferta" class="boton boton-primario">
+                <i class="bi bi-lightning-charge"></i> Ver Ofertas
+                </a>
+            </div>
+        </section>
+        
+        <!-- Sección Productos Destacados -->
+        <section class="seccion-productos-destacados" aria-labelledby="titulo-productos-destacados">
+            <div class="contenedor">
+                <div class="encabezado-seccion">
+                    <h2 id="titulo-productos-destacados" class="titulo-seccion">Productos Destacados</h2>
+                    <p class="subtitulo-seccion">Lo más vendido esta semana</p>
+                </div>
+
+                <div class="grid-productos" id="grid-productos-destacados">
+                    <!-- Los productos se cargan dinámicamente -->
+                    <div class="tarjeta-producto esqueleto">
+                        <div class="imagen-esqueleto"></div>
+                        
+                            <img src="assets/images/Gabinete/3.jpg" alt="Gabinete"
+                                loading="lazy">
+                        
+                        <div class="contenido-esqueleto"></div>
+                    </div>
+                    <div class="tarjeta-producto esqueleto">
+                        <div class="imagen-esqueleto"></div>
+                        <div class="contenido-esqueleto"></div>
+                    </div>
+                    <div class="tarjeta-producto esqueleto">
+                        <div class="imagen-esqueleto"></div>
+                        <div class="contenido-esqueleto"></div>
+                    </div>
+                    <div class="tarjeta-producto esqueleto">
+                        <div class="imagen-esqueleto"></div>
+                        <div class="contenido-esqueleto"></div>
+                    </div>
+                    <div class="tarjeta-producto esqueleto">
+                        <div class="imagen-esqueleto"></div>
+                        <div class="contenido-esqueleto"></div>
+                    </div>
+                    <div class="tarjeta-producto esqueleto">
+                        <div class="imagen-esqueleto"></div>
+                        <div class="contenido-esqueleto"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Newsletter -->
+        <section class="seccion-newsletter" aria-labelledby="titulo-newsletter">
+            <div class="contenedor">
+                <div class="contenido-newsletter">
+                    <h2 id="titulo-newsletter" class="titulo-newsletter">Mantente Actualizado</h2>
+                    <p class="descripcion-newsletter">Recibe las últimas novedades, ofertas exclusivas y tips de armado
+                        de PC.</p>
+                    <form class="formulario-newsletter" id="formulario-newsletter"
+                        aria-label="Formulario de suscripción">
+                        <div class="grupo-input">
+                            <input type="email" id="email-newsletter" placeholder="tu.email@ejemplo.com" required
+                                aria-label="Email para newsletter">
+                            <button type="submit" class="boton boton-primario">
+                                <i class="bi bi-envelope-check"></i> Suscribirme
+                            </button>
+                        </div>
+                        <p class="leyenda-newsletter">* Nos comprometemos a no spamear. Solo contenido de valor.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="pie-pagina" role="contentinfo">
+        <div class="contenedor">
+            <div class="grid-pie-pagina">
+                <div class="columna-pie">
+                    <h3>Nosotros</h3>
+                    <ul class="lista-pie">
+                        <li><a href="pages/info.html#quienes-somos">Quiénes Somos</a></li>
+                        <li><a href="pages/info.html#terminos">Términos y Condiciones</a></li>
+                        <li><a href="pages/info.html#privacidad">Política de Privacidad</a></li>
+                    </ul>
+                </div>
+
+                <div class="columna-pie">
+                    <h3>Categorías</h3>
+                    <ul class="lista-pie">
+                        <li><a href="pages/productos.html?categoria=Procesador">Procesadores</a></li>
+                        <li><a href="pages/productos.html?categoria=Grafica">Tarjetas Gráficas</a></li>
+                        <li><a href="pages/productos.html?categoria=Memorias">Memorias RAM</a></li>
+                    </ul>
+                </div>
+
+                <div class="columna-pie">
+                    <h3>Soporte</h3>
+                    <ul class="lista-pie">
+                        <li><a href="pages/contacto.html">Contacto</a></li>
+                        <li><a href="pages/info.html#faq">FAQ</a></li>
+                        <li><a href="pages/contacto.html#faq">Soporte Técnico</a></li>
+                    </ul>
+                </div>
+
+                <div class="columna-pie">
+                    <h3>Medios de Pago</h3>
+                    <img src="assets/images/medios-pago.webp" alt="Medios de pago aceptados" loading="lazy"
+                        class="imagen-medios-pago">
+                    <p class="texto-medios-pago">Aceptamos todas las tarjetas y transferencias</p>
+                </div>
+            </div>
+
+            <div class="separador-pie"></div>
+
+            <div class="pie-inferior">
+                <p class="copyright">&copy; 2024 ComponentesPC - Todos los derechos reservados</p>
+                <div class="redes-sociales">
+                    <a href="#" aria-label="Síguenos en Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" aria-label="Síguenos en Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" aria-label="Síguenos en Twitter"><i class="bi bi-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts externos -->
+    <!--<script src="js/carga.js" defer></script>-->
+   <script src="js/api.js" type="module" defer></script>
+<script src="js/carrito.js" defer></script>
+<script src="js/toggle.js" defer></script>
+<script src="js/scripts.js" defer></script>
+<script src="js/destacados.js" type="module" defer></script>
+</body>
+
+</html>
